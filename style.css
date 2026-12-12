@@ -2,6 +2,11 @@
 * {
     box-sizing: border-box;
 }
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
 
 body {
     margin: 0;
@@ -46,4 +51,71 @@ section {
 p {
     line-height: 1.6;
     overflow-wrap: anywhere;
+}
+
+/* DEMO SIGN-IN */
+
+#demoForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin-top: 15px;
+}
+
+#nickname {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    width: 100%;
+}
+
+button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* PROFILE */
+
+#profile {
+    background-color: white;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+#profile[hidden] {
+    display: none;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+    main {
+        padding: 16px 12px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    #demoForm {
+        width: 100%;
+    }
+
+    button {
+        max-width: 100%;
+    }
 }

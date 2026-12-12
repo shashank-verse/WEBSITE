@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WEBSITE - Home</title>
+    <title>My Application</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,24 +19,64 @@
     </header>
 
     <main>
+
         <section id="home">
             <h2>Welcome!</h2>
-            <p>
-                Welcome to our application.
-                We are building a simple and
-                user-friendly web experience.
-            </p>
+            <p>Welcome to our simple and user-friendly application.</p>
+
+            <h3>Demo Sign In</h3>
+
+            <form id="demoForm">
+                <label for="nickname">Enter your nickname:</label>
+
+                <input
+                    type="text"
+                    id="nickname"
+                    placeholder="Your nickname"
+                    maxlength="20"
+                    required
+                >
+
+                <button type="submit">Sign In</button>
+            </form>
+        </section>
+
+        <section id="profile" hidden>
+            <h2>Your Profile</h2>
+
+            <p>Welcome, <span id="profileName"></span>!</p>
+
+            <p>Demo account – No real authentication.</p>
+
+            <button id="signOut">Sign Out</button>
         </section>
 
         <section id="about">
-            <h2>About Us</h2>
+            <h2>About This Demo</h2>
+
             <p>
-                This application is designed
-                with a responsive mobile layout.
+                This application demonstrates a simple
+                sign-in and profile experience.
             </p>
+
+            <h3>Privacy Information</h3>
+
+            <p>
+                Information collected: Only the nickname
+                entered for this demo session.
+            </p>
+
+            <p>
+                Information not collected: Email address,
+                phone number, password or other personal details.
+            </p>
+
+            <p>No real authentication or permanent data storage is used.</p>
         </section>
+
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
