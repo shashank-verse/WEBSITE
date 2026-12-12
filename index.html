@@ -4,79 +4,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Application</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Learning Activity Platform</title>
+    <link rel="stylesheet" href="Style.css">
 </head>
 <body>
 
-    <header class="header">
-        <h1>My Application</h1>
+<header class="header">
+    <h1>Learning Activity Platform</h1>
+    <p>Learn, explore, practice and track your progress.</p>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#activities">Activities</a>
+        <a href="#practices">Practices</a>
+        <a href="#progress">Progress</a>
+    </nav>
+</header>
 
-    <main>
+<main>
 
-        <section id="home">
-            <h2>Welcome!</h2>
-            <p>Welcome to our simple and user-friendly application.</p>
+    <!-- HOME SECTION -->
+    <section id="home" class="panel">
+        <h2>Welcome!</h2>
+        <p>
+            Welcome to our interactive learning platform.
+            Explore different activities, complete practice
+            exercises and improve your skills.
+        </p>
 
-            <h3>Demo Sign In</h3>
+        <h3>Demo Sign In</h3>
 
-            <form id="demoForm">
-                <label for="nickname">Enter your nickname:</label>
+        <form id="demoForm">
+            <label for="nickname">Enter your nickname:</label>
+            <input
+                type="text"
+                id="nickname"
+                placeholder="Your nickname"
+                maxlength="20"
+                required
+            >
+            <button type="submit">Sign In</button>
+        </form>
+    </section>
 
+    <!-- PROFILE SECTION -->
+    <section id="profile" class="panel" hidden>
+        <h2>Your Profile</h2>
+        <p>Welcome, <strong id="profileName"></strong>!</p>
+        <p>Demo account – No real authentication.</p>
+        <button id="signOut" class="secondary-btn">Sign Out</button>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="panel">
+        <h2>About This Platform</h2>
+        <p>
+            This application provides interactive learning
+            activities and practice exercises to help
+            participants develop their knowledge and skills.
+        </p>
+
+        <h3>Activity Types</h3>
+        <ul>
+            <li>Game or Challenge</li>
+            <li>Story or Scenario</li>
+            <li>Experiment or Simulation</li>
+            <li>Quiz</li>
+        </ul>
+
+        <h3>Privacy Information</h3>
+        <p>
+            This is a demonstration application.
+            The nickname and learning data are stored
+            locally in the browser.
+        </p>
+    </section>
+
+    <!-- ACTIVITIES SECTION -->
+    <section id="activities" class="panel">
+        <h2>Learning Activities</h2>
+
+        <p>
+            Explore different learning activities.
+            Each activity contains instructions, reflection
+            questions, outcome tags and a matching practice.
+        </p>
+
+        <div class="section-heading">
+            <h3>Available Activities</h3>
+            <button id="showActivityForm">+ Add Activity</button>
+        </div>
+
+        <!-- ACTIVITY EDITOR -->
+        <div id="activityEditor" class="editor" hidden>
+            <h3 id="activityFormTitle">Create Activity</h3>
+
+            <form id="activityForm">
+
+                <label for="activityTitle">Activity Title</label>
                 <input
                     type="text"
-                    id="nickname"
-                    placeholder="Your nickname"
-                    maxlength="20"
+                    id="activityTitle"
                     required
+                    placeholder="Enter activity title"
                 >
 
-                <button type="submit">Sign In</button>
+                <label for="activityType">Activity Type</label>
+                <select id="activityType" required>
+                    <option value="game">Game or Challenge</option>
+                    <option value="story">Story or Scenario</option>
+                    <option value="simulation">Experiment or Simulation</option>
+                    <option value="quiz">Quiz</option>
+                </select>
+
+                <label for="activityDescription">Description / Scenario</label>
+                <textarea
+                    id="activityDescription"
+                    required
+                    placeholder="Describe the activity or scenario"
+                ></textarea>
+
+                <label for="activityInstructions">Instructions</label>
+                <textarea
+                    id="activityInstructions"
+                    required
+                    placeholder="Explain how the participant should complete this activity"
+                ></textarea>
+
+                <label for="activityContent">Activity Content</label>
+                <textarea
+                    id="activityContent"
+                    placeholder="Enter challenge details, story choices, simulation steps or quiz questions and answers"
+                ></textarea>
+
+                <label for="reflectionQuestions">
+                    Reflection Questions
+                </label>
+                <textarea
+                    id="reflectionQuestions"
+                    placeholder="Enter questions, one per line"
+                ></textarea>
+
+                <label for="outcomeTags">
+                    Outcome Tags
+                </label>
+                <input
+                    type="text"
+                    id="outcomeTags"
+                    placeholder="Example: problem-solving, creativity, observation"
+                >
+
+                <label for="activityPractice">
+                    Matching Practice
+                </label>
+                <select id="activityPractice">
+                    <option value="">No practice linked</option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="submit">Save Activity</button>
+                    <button
+                        type="button"
+                        id="cancelActivity"
+                        class="secondary-btn"
+                    >
+                        Cancel
+                    </button>
+                </div>
             </form>
-        </section>
+        </div>
 
-        <section id="profile" hidden>
-            <h2>Your Profile</h2>
+        <!-- ACTIVITY LIST -->
+        <div id="activityList" class="item-list"></div>
+    </section>
 
-            <p>Welcome, <span id="profileName"></span>!</p>
+    <!-- PRACTICES SECTION -->
+    <section id="practices" class="panel">
+        <h2>Practice Exercises</h2>
 
-            <p>Demo account – No real authentication.</p>
+        <p>
+            Practice exercises help participants apply
+            the knowledge gained from learning activities.
+        </p>
 
-            <button id="signOut">Sign Out</button>
-        </section>
+        <div class="section-heading">
+            <h3>Available Practices</h3>
+            <button id="showPracticeForm">+ Add Practice</button>
+        </div>
 
-        <section id="about">
-            <h2>About This Demo</h2>
+        <!-- PRACTICE EDITOR -->
+        <div id="practiceEditor" class="editor" hidden>
+            <h3 id="practiceFormTitle">Create Practice</h3>
 
-            <p>
-                This application demonstrates a simple
-                sign-in and profile experience.
-            </p>
+            <form id="practiceForm">
 
-            <h3>Privacy Information</h3>
+                <label for="practiceTitle">Practice Title</label>
+                <input
+                    type="text"
+                    id="practiceTitle"
+                    required
+                    placeholder="Enter practice title"
+                >
 
-            <p>
-                Information collected: Only the nickname
-                entered for this demo session.
-            </p>
+                <label for="practiceDescription">Description</label>
+                <textarea
+                    id="practiceDescription"
+                    required
+                    placeholder="Describe the practice exercise"
+                ></textarea>
 
-            <p>
-                Information not collected: Email address,
-                phone number, password or other personal details.
-            </p>
+                <label for="practiceInstructions">Practice Instructions</label>
+                <textarea
+                    id="practiceInstructions"
+                    required
+                    placeholder="Explain the steps to complete the exercise"
+                ></textarea>
 
-            <p>No real authentication or permanent data storage is used.</p>
-        </section>
+                <label for="practiceTags">Related Outcome Tags</label>
+                <input
+                    type="text"
+                    id="practiceTags"
+                    placeholder="Example: observation, problem-solving"
+                >
 
-    </main>
+                <div class="form-actions">
+                    <button type="submit">Save Practice</button>
+                    <button
+                        type="button"
+                        id="cancelPractice"
+                        class="secondary-btn"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
 
-    <script src="script.js"></script>
+        <div id="practiceList" class="item-list"></div>
+    </section>
+
+    <!-- PROGRESS SECTION -->
+    <section id="progress" class="panel">
+        <h2>Your Progress</h2>
+
+        <p>
+            Track completed activities and review
+            your learning progress.
+        </p>
+
+        <div class="progress-box">
+            <h3>Activity Completion</h3>
+            <p id="progressText">0 of 0 activities completed</p>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <p id="progressPercentage">0% completed</p>
+        </div>
+
+        <h3>Completed Activities</h3>
+        <ul id="completedList">
+            <li>No activities completed yet.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>Learning Activity Platform | SIP Project Demo</p>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
